@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070b14;
+  --color-ivory: #f4efe6;
+  --color-champagne: #c9a96a;
+  --color-monaco: #ce1126;
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia,
+    serif;
+  --font-sans: "Inter Tight Variable", "Inter Tight", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-champagne) 38%, transparent);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
