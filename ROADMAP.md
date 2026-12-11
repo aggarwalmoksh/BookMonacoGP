@@ -1,4 +1,4 @@
-# Circuit Privé — Implementation roadmap
+# BookMonacoGP — Implementation roadmap
 
 Three actual working days are an aggressive target for a prototype, not a promise. Extend the schedule rather than skip gates. This roadmap changes only the PRD schedule. IDs below are planning IDs, not actual GitHub issue or PR numbers. Create issues as authorized; do not invent activity. Each row is one independently reviewed feature branch and PR. Start each from merged main; dependent work waits for its prerequisites.
 

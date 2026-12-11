@@ -16,7 +16,7 @@ export default function Home() {
 
       <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-7 sm:px-10 sm:py-9 lg:px-16">
         <p className="text-[0.68rem] font-medium uppercase tracking-[0.24em] text-ivory">
-          Circuit <span className="text-champagne">Privé</span>
+          BookMonacoGP
         </p>
         <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/55">
           Independent concept
