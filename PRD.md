@@ -1,13 +1,13 @@
 # Monaco GP 3D Spatial Ticket & Yacht Hospitality Platform – PRD
 
-**Working Title:** Circuit Privé  
+**Working Title:** BookMonacoGP<br>
 **Date:** December 12, 2026  
 **Author:** @Moksh  
 **Cost Mandate:** 100% Free ($0) Open-Source & Free-Tier Architecture  
 
 ## 1. Executive Summary & Experience Principles
 
-Product. Circuit Privé is a single-page, WebGL-first platform for booking Monaco Grand Prix grandstand tickets and superyacht hospitality passes. The entire product is one 3D scene of Monte Carlo; every purchase decision happens by moving a camera through that scene, never by navigating to another page.
+Product. BookMonacoGP is a single-page, WebGL-first platform for booking Monaco Grand Prix grandstand tickets and superyacht hospitality passes. The entire product is one 3D scene of Monte Carlo; every purchase decision happens by moving a camera through that scene, never by navigating to another page.
 Goal. Make the booking experience itself the first luxury touchpoint: a buyer should feel they have stepped into the principality before they have paid. Success is measured by conversion on yacht hospitality (high ticket) and by grandstand selection-to-checkout rate.
 
 ### 1.1 "Single-Take Cinema" Philosophy
@@ -135,7 +135,7 @@ Only the transitions listed below are legal; any other input is ignored.
 
 ### 4.2 Spatial HUD & Prototype Booking Flow
 
-- Persistent Top HUD: Brand wordmark (Circuit Privé), live track status badge (MONACO · ROUND 08), Day/Night toggle switch, optional ambient audio toggle, and Back button (visible in pov).
+- Persistent Top HUD: Brand wordmark (BookMonacoGP), live track status badge (MONACO · ROUND 08), Day/Night toggle switch, optional ambient audio toggle, and Back button (visible in pov).
 - Hover Beacons: Raycasting triggers a 1px champagne-gold outline (#C9A96A) and floating glass pill showing Venue Name, Starting Price (€), and live availability dot (>20% Green, 1–20% Amber, 0 Sold Out Muted).
 - Glassmorphic POV Booking Card: Slides in (340 px width desktop, collapsible bottom sheet on mobile) displaying sightline rating, sector notes, hospitality perks, ticket tier selector, quantity stepper, and Reserve CTA.
 - Simulated Checkout Drawer & Digital VIP Pass:
@@ -371,7 +371,7 @@ union all select id, '3-Day Superyacht Hospitality', 3800, 15, 6, 2 from public.
 ### 8.2 Next.js Folder Structure
 
 ```text
-circuit-prive/
+BookMonacoGP/
 ├── supabase/
 │   ├── migrations/001_init.sql
 │   └── seed.sql
@@ -403,7 +403,7 @@ circuit-prive/
 ### 8.3 Phase 1 Starter Coding Prompt (Copy-Paste into Your AI Code Editor)
 
 ```text
-Scaffold Phase 1 of "Circuit Privé", a $0-cost Next.js 15 (App Router) + TypeScript + React Three Fiber + GSAP + Zustand + Tailwind CSS application.
+Scaffold Phase 1 of "BookMonacoGP", a $0-cost Next.js 15 (App Router) + TypeScript + React Three Fiber + GSAP + Zustand + Tailwind CSS application.
 
 Strict Rules:
 1. Single persistent <Canvas> mounted in src/app/page.tsx that NEVER unmounts.
