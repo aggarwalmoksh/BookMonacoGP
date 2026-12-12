@@ -2,7 +2,7 @@
 
 A WebGL-first concept for exploring Monaco Grand Prix grandstand and yacht hospitality through a continuous cinematic 3D experience.
 
-**Status:** CP-01 foundation scaffold. The 3D scene, ticket catalogue, reservations and deployment are not implemented.
+**Status:** CP-02 Monaco world in progress. The first procedural aerial scene is under development; track simulation, venue selection, reservations and deployment remain on the roadmap.
 
 This is an independent prototype, not an official Formula 1, Monaco Grand Prix or yacht operator service. Venue details, prices, availability and passes are demonstration data; no real payments or valid tickets are issued.
 
@@ -12,7 +12,7 @@ Explore a stylized Monte Carlo, select a grandstand or yacht, fly to its tracksi
 
 ## Technology
 
-The foundation uses Next.js App Router, React 19, strict TypeScript, Tailwind CSS 4, and locally bundled Cormorant Garamond and Inter Tight fonts. npm lockfile versions are the reproducible source of dependency versions. Three.js, React Three Fiber, Zustand, GSAP, Supabase and hosting are later roadmap work; free-tier eligibility will be checked before use. No paid assets or infrastructure are enabled.
+The application uses Next.js App Router, React 19, strict TypeScript, Tailwind CSS 4, locally bundled Cormorant Garamond and Inter Tight fonts, Three.js and React Three Fiber. The current scene is built from deterministic procedural geometry and local code; it has no external models, map APIs or paid infrastructure. Zustand, GSAP, Supabase and hosting remain later roadmap work. npm lockfile versions are the reproducible source of dependency versions.
 
 ## Project documents
 
