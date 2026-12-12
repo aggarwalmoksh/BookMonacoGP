@@ -20,22 +20,25 @@
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.2.8",
     "@fontsource-variable/inter-tight": "^5.2.8",
+    "@react-three/fiber": "9.8.2",
     "@tailwindcss/postcss": "^4.0.0",
     "next": "^16.0.0",
     "postcss": "^8.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.0.0"
+    "tailwindcss": "^4.0.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "0.187.0",
     "eslint": "^10.0.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "typescript-eslint": "^8.75.0",
     "typescript": "^5.1.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
