@@ -29,13 +29,13 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "typescript-eslint": "^8.75.0",
-    "typescript": "^5.1.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }
