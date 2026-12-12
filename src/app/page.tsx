@@ -15,10 +15,10 @@ export default function Home() {
       </div>
 
       <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-7 sm:px-10 sm:py-9 lg:px-16">
-        <p className="text-[0.68rem] font-medium uppercase tracking-[0.24em] text-ivory">
+        <p className="text-xs font-medium uppercase tracking-[0.24em] text-ivory">
           BookMonacoGP
         </p>
-        <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/55">
+        <p className="text-xs uppercase tracking-[0.16em] text-ivory/70">
           Independent concept
         </p>
       </header>
@@ -28,7 +28,7 @@ export default function Home() {
         className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-20 pt-10 sm:px-10 lg:px-16"
       >
         <div className="max-w-4xl">
-          <p className="mb-7 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-champagne sm:text-xs">
+          <p className="mb-7 text-xs font-medium uppercase tracking-[0.28em] text-champagne">
             Monaco · Spatial hospitality
           </p>
           <h1
@@ -56,7 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-6 pb-7 text-[0.58rem] uppercase tracking-[0.16em] text-ivory/40 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:pb-9 lg:px-16">
+      <footer className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-6 pb-7 text-xs uppercase tracking-[0.12em] text-ivory/65 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:pb-9 lg:px-16">
         <p>{siteConfig.disclaimer}</p>
         <p>No tickets or payments are issued.</p>
       </footer>
