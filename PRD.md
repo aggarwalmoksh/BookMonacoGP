@@ -24,7 +24,7 @@ The product behaves as one unbroken camera shot. Five rules follow from that:
 
 | Dimension | Direction |
 | --- | --- |
-| Palette | Deep midnight navy #070B14, warm ivory #F4EFE6, champagne gold #C9A96A, Monaco red #CE1126 used only as a sparing accent |
+| Palette | Scene: sunlit limestone, coastal greens, and turquoise harbor at midday; warm amber sky and architecture at dusk. UI: deep midnight navy #070B14, warm ivory #F4EFE6, champagne gold #C9A96A, and Monaco red #CE1126 as a sparing accent |
 | Typography | Display: high-contrast serif (Cormorant Garamond or Canela). UI/body: refined grotesk (Inter Tight). Prices use tabular lining numerals. All-caps micro labels with +0.18em tracking |
 | Surfaces | Glass: backdrop-filter: blur(24px) saturate(140%), 1px inner border at 12% ivory, 4–6% white fill, hairline gold rule on active elements |
 | Imagery | No stock photos. The 3D scene is the imagery |
@@ -34,7 +34,7 @@ The product behaves as one unbroken camera shot. Five rules follow from that:
 
 ### 1.3 Scope & Zero-Cost Mandate
 
-- In scope (v1): Aerial map, Day/Night toggle, 10 authentic grandstands and 5 individual superyachts, cinematic Bezier flights, live car simulation, Supabase-driven catalogue and live inventory, simulated checkout, digital VIP pass, realtime availability.
+- In scope (v1): Aerial map, Midday Riviera / Monte Carlo Sunset-Dusk lighting toggle, 10 authentic grandstands and 5 individual superyachts, cinematic Bezier flights, live car simulation, Supabase-driven catalogue and live inventory, simulated checkout, digital VIP pass, realtime availability.
 - Out of scope (v1): Live payment processing (Stripe), user login walls, ticket transfers, multi-language, VR/WebXR, native apps.
 - Strict $0 Cost Mandate: Zero paid map APIs (no Mapbox/Google/Cesium keys), zero paid 3D marketplace models, and zero paid hosting/database tiers. Built using procedural Three.js geometry (Stage 1) with optional free CC0/Blender exports (Stage 2), Supabase Free Tier, and Vercel Hobby Tier.
 - Assumptions: The track is a stylised interpretation of the Circuit de Monaco; yacht names are fictional placeholders to avoid trademark and privacy issues; official F1/team trademarks are omitted from the UI.
@@ -77,7 +77,7 @@ Only the transitions listed below are legal; any other input is ignored.
 ### 2.3 Journey A — Grandstand Buyer
 
 1. Lands on the aerial view. Camera drifts slowly while cars loop the circuit. A one-line hint reads "Select a grandstand or superyacht".
-2. Toggles Night. The scene crossfades over 1.5 s: floodlights ignite, yachts glow, car headlights and brake discs illuminate.
+2. Toggles Monte Carlo Sunset/Dusk. The scene crossfades over 1.5 s from bright sunlight, crisp shadows, and turquoise harbor water to a warm golden-orange sky, glowing yacht decks, and illuminated Casino Square. The scene stays visibly dusk; it does not become pitch-black night.
 3. Hovers Grandstand K: the section outlines in gold and a floating pill shows name, starting price, and a live availability indicator (green / amber / red).
 4. Clicks it: the camera swoops 3.2 s down to a seated eye-level view of the track.
 5. Cars pass in front of the user's real sightline. A glass card slides in from the right with section details, sightline note, ticket tiers, live remaining count, and the Reserve CTA.
@@ -111,13 +111,13 @@ Only the transitions listed below are legal; any other input is ignored.
 | --- | --- | --- | --- |
 | S-1 | Scene Extent | ~1.8 km × 1.2 km stylised Monte Carlo centred on Port Hercule, bounded by exponential atmospheric fog (FogExp2) so no hard horizon edge is visible. | P0 |
 | S-2 | Terrain | Simplified hillside mesh (128×128 grid) rising 40–90 m north/west behind the harbour to frame Casino Square and Le Rocher. Vertex colour variation; zero external paid DEM APIs. | P0 |
-| S-3 | Buildings & Landmarks | Procedural extruded architectural blocks (InstancedMesh) in matte midnight/slate tones; hero stylised landmarks at Place du Casino, Hôtel de Paris, and Fairmont Hairpin. Stage 1 uses pure procedural Three.js geometry ($0); Stage 2 supports optional CC0/Blender .glb swaps. | P0 |
+| S-3 | Buildings & Landmarks | Procedural extruded architectural blocks (InstancedMesh) in sunlit limestone, warm ivory, and slate tones; hero stylised landmarks at Place du Casino, Hôtel de Paris, and Fairmont Hairpin. Stage 1 uses pure procedural Three.js geometry ($0); Stage 2 supports optional CC0/Blender .glb swaps. | P0 |
 | S-4 | Circuit de Monaco Track | Closed 3D CatmullRomCurve3 (19 corners, ~3,337 units scaled) extruded into an asphalt ribbon with red/white kerbs, Armco barriers, catch fencing, tunnel enclosure, and start/finish gantry. | P0 |
-| S-5 | Port Hercule Water Shader | Custom GLSL plane (or Three.js Water shader) with animated normal-map ripples, Fresnel reflections, and harbor depth tinting (turquoise in Day, deep ink-blue reflecting yacht lights in Night). | P0 |
+| S-5 | Port Hercule Water Shader | Custom GLSL plane (or Three.js Water shader) with animated normal-map ripples, Fresnel reflections, and harbor depth tinting (bright turquoise in Midday Riviera, deep blue with warm yacht-light reflections in Sunset/Dusk). | P0 |
 | S-6 | Grandstands (10 Venues) | Distinct clickable architectural seating blocks positioned along real track sectors (A1, B, C, K, N/O/P, L, T, V, X1/X2, Le Rocher). Instanced seat rows; champagne-gold emissive rim on hover. | P0 |
 | S-7 | Individual Superyachts (5 Vessels) | Distinct selectable multi-deck yacht meshes moored in Port Hercule (M/Y Nirvana, M/Y Serenity, M/Y Eclipse Horizon, M/Y Azure Dream, M/Y Sovereign). Each features deck railings, tender platform, and warm interior cabin glow. | P0 |
 | S-8 | Live F1 Car Simulation | 8–12 procedural low-poly open-wheel cars traversing the CatmullRomCurve3 in useFrame. Velocity modulates dynamically via a precomputed curvature lookup table (braking into Sainte-Dévote, Loews Hairpin, Nouvelle Chicane, Rascasse; full throttle in tunnel & main straight) with subtle chassis roll. | P0 |
-| S-9 | Day / Night Lighting Rig | 1.5 s GSAP timeline interpolating DirectionalLight intensity/color, hemisphere ambient light, sky dome shader, and emissive materials (track floodlights, building windows, yacht deck strips, car headlights + glowing carbon brake discs in braking zones). | P0 |
+| S-9 | Midday / Sunset-Dusk Lighting Rig | 1.5 s GSAP timeline between Midday Riviera (bright sun, crisp shadows, turquoise harbor) and Monte Carlo Sunset/Dusk (warm golden-orange sky, glowing yacht deck strips, illuminated Casino Square, restrained track-light accents). Avoid pitch-black night lighting. Interpolate DirectionalLight intensity/color, hemisphere ambient light, sky dome, and emissive materials. | P0 |
 
 
 ## 4. Camera Choreography & Spatial UI/UX Specifications
@@ -135,7 +135,7 @@ Only the transitions listed below are legal; any other input is ignored.
 
 ### 4.2 Spatial HUD & Prototype Booking Flow
 
-- Persistent Top HUD: Brand wordmark (BookMonacoGP), live track status badge (MONACO · ROUND 08), Day/Night toggle switch, optional ambient audio toggle, and Back button (visible in pov).
+- Persistent Top HUD: Brand wordmark (BookMonacoGP), live track status badge (MONACO · ROUND 08), Midday Riviera / Sunset-Dusk lighting toggle, optional ambient audio toggle, and Back button (visible in pov).
 - Hover Beacons: Raycasting triggers a 1px champagne-gold outline (#C9A96A) and floating glass pill showing Venue Name, Starting Price (€), and live availability dot (>20% Green, 1–20% Amber, 0 Sold Out Muted).
 - Glassmorphic POV Booking Card: Slides in (340 px width desktop, collapsible bottom sheet on mobile) displaying sightline rating, sector notes, hospitality perks, ticket tier selector, quantity stepper, and Reserve CTA.
 - Simulated Checkout Drawer & Digital VIP Pass:
@@ -150,7 +150,7 @@ Every dependency is free, open-source, or runs on permanent free developer tiers
 | --- | --- | --- | --- |
 | Framework | Next.js (App Router) + React + TypeScript | Next 15+, React 19, TS 5+ (MIT) | Single-page root <Canvas>, Server Actions, SSR shell |
 | 3D Engine | three + @react-three/fiber + @react-three/drei | Three r170+, R3F ^9.8.2, Drei ^10.0.0 (MIT) | WebGL scene graph, instancing, procedural shaders, HTML overlays |
-| Post-Processing | @react-three/postprocessing + postprocessing | Latest (MIT) | Selective bloom for Night mode floodlights, yacht decks & brake glow |
+| Post-Processing | @react-three/postprocessing + postprocessing | Latest (MIT) | Restrained bloom for dusk yacht decks and warm architectural lights |
 | Camera & Motion | gsap + camera-controls | GSAP ^3.12+ (Free Standard), camera-controls (MIT) | Bezier spline flight choreography & damped orbital constraints |
 | Styling & UI | Tailwind CSS + framer-motion (motion) + lucide-react | Tailwind v4, Motion ^12 (MIT) | Glassmorphic HUD, drawers, tabular numerals |
 | State Machine | zustand | ^5.0+ (MIT) | Finite state machine (aerial, flyingIn, pov, checkout, confirmed) |
@@ -363,10 +363,10 @@ union all select id, '3-Day Superyacht Hospitality', 3800, 15, 6, 2 from public.
 
 ### 8.1 Phased Delivery Milestones
 
-1. Milestone 1 — Clickable Greybox & Single-Take Camera (Days 1–2): Persistent `<Canvas>`, Zustand state machine, stylized Monaco track spline, animated F1 cars, Day/Night lighting crossfade, and GSAP Bezier flights to placeholder grandstands & yachts.
+1. Milestone 1 — Clickable Greybox & Single-Take Camera (Days 1–2): Persistent `<Canvas>`, Zustand state machine, stylized Monaco track spline, animated F1 cars, Midday Riviera / Sunset-Dusk lighting crossfade, and GSAP Bezier flights to placeholder grandstands & yachts.
 2. Milestone 2 — Luxury HUD & Spatial Sightlines (Days 3–4): Hover outline shaders, floating glass labels, eye-level sightline tuning for all 10 grandstands & 5 yachts, and glassmorphic POV booking cards.
 3. Milestone 3 — Supabase Realtime & Prototype Checkout (Days 5–6): Run SQL migration & seed data, connect Realtime inventory subscriptions, wire submitPrototypePayment Server Action, and render Digital VIP Pass confirmation.
-4. Milestone 4 — Visual & Audio Polish (Day 7): Water normal-map shader, selective Night bloom, optional Web Audio engine Doppler/harbor ambience, and mobile bottom-sheet polish.
+4. Milestone 4 — Visual & Audio Polish (Day 7): Water normal-map shader, restrained dusk light bloom, optional Web Audio engine Doppler/harbor ambience, and mobile bottom-sheet polish.
 
 ### 8.2 Next.js Folder Structure
 
@@ -383,12 +383,12 @@ BookMonacoGP/
 │   ├── components/
 │   │   ├── canvas/
 │   │   │   ├── SceneCanvas.tsx     # R3F <Canvas>, PerformanceMonitor, EffectComposer
-│   │   │   ├── MonacoWorld.tsx     # Terrain, harbor water shader, buildings, Day/Night lights
+│   │   │   ├── MonacoWorld.tsx     # Terrain, harbor water shader, buildings, Midday/Dusk lighting
 │   │   │   ├── TrackAndCars.tsx    # CatmullRomCurve3 track ribbon + animated F1 cars
 │   │   │   ├── InteractiveVenues.tsx # Clickable grandstands & 5 individual superyachts
 │   │   │   └── CameraRig.tsx       # GSAP Bezier flight controller + reversible spline logic
 │   │   └── ui/
-│   │       ├── TopHud.tsx          # Brand mark, Day/Night toggle, Back button
+│   │       ├── TopHud.tsx          # Brand mark, Midday/Sunset-Dusk toggle, Back button
 │   │       ├── VenueCard.tsx       # Glassmorphic POV booking card & tier selector
 │   │       ├── CheckoutDrawer.tsx  # Simulated luxury payment form
 │   │       └── VipPassModal.tsx    # Generated MGP-2027-XXXX pass confirmation
@@ -407,13 +407,13 @@ Scaffold Phase 1 of "BookMonacoGP", a $0-cost Next.js 15 (App Router) + TypeScri
 
 Strict Rules:
 1. Single persistent <Canvas> mounted in src/app/page.tsx that NEVER unmounts.
-2. Zero external paid APIs or external .glb files required in Phase 1—build clean, architectural procedural Three.js geometry (deep midnight navy #070B14, warm ivory #F4EFE6, champagne gold #C9A96A luxury aesthetic).
+2. Zero external paid APIs or external .glb files required in Phase 1—build clean, architectural procedural Three.js geometry (sunlit limestone, coastal greens, turquoise water, and a restrained midnight-navy, ivory, and champagne HUD).
 3. Implement src/store/useExperienceStore.ts with a strict finite state machine:
    - viewState: 'aerial' | 'flyingIn' | 'pov' | 'flyingOut' | 'checkout' | 'confirmed'
-   - timeOfDay: 'day' | 'night'
+   - lightingMood: 'midday' | 'dusk'
    - selectedVenue: Venue | null
    - priorAerialPose: { pos: [number, number, number]; target: [number, number, number] }
-4. Build src/components/canvas/TrackAndCars.tsx with a closed CatmullRomCurve3 shaped like the Circuit de Monaco, an extruded track mesh, and 10 procedural low-poly F1 cars animating continuously around the loop with corner braking and headlights/rear lights that illuminate in Night mode.
+4. Build src/components/canvas/TrackAndCars.tsx with a closed CatmullRomCurve3 shaped like the Circuit de Monaco, an extruded track mesh, and 10 procedural low-poly F1 cars animating continuously around the loop with corner braking and restrained dusk light accents.
 5. Build src/components/canvas/InteractiveVenues.tsx rendering stylized architectural blocks for all 10 Monaco grandstands and 5 distinct superyacht meshes in Port Hercule harbor. Hovering highlights the mesh in champagne gold (#C9A96A) and shows a floating label; clicking triggers a smooth 3.2s GSAP Bezier camera flight in CameraRig.tsx down to eye-level sightlines looking at the track (with a two-stage deck pan for yachts).
-6. Build src/components/ui/TopHud.tsx (with a smooth 1.5s Day/Night lighting crossfade toggle and a Back button that reverses the camera flight) and src/components/ui/VenueCard.tsx (glassmorphic slide-in booking card with simulated reservation confirmation).
+6. Build src/components/ui/TopHud.tsx (with a smooth 1.5 s Midday Riviera / Monte Carlo Sunset-Dusk lighting crossfade and a Back button that reverses the camera flight) and src/components/ui/VenueCard.tsx (glassmorphic slide-in booking card with simulated reservation confirmation).
 ```

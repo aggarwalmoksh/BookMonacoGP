@@ -8,7 +8,7 @@ This is an independent prototype, not an official Formula 1, Monaco Grand Prix o
 
 ## Product vision
 
-Explore a stylized Monte Carlo, select a grandstand or yacht, fly to its trackside viewpoint and complete a simulated reservation without leaving the persistent 3D scene. Planned features include day/night lighting, animated racing cars, live inventory and a clearly marked demo VIP pass.
+Explore a stylized Monte Carlo, select a grandstand or yacht, fly to its trackside viewpoint and complete a simulated reservation without leaving the persistent 3D scene. Planned features include a Midday Riviera / Sunset-Dusk lighting toggle, animated racing cars, live inventory and a clearly marked demo VIP pass.
 
 ## Technology
 
